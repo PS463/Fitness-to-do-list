@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness To-Do List</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #fff);
+        margin: 0;
+        padding: 20px;
+      }
+  
+      h1 {
+        text-align: center;
+        color: #00796b;
+        margin-bottom: 20px;
+      }
+  
+      .container {
+        max-width: 800px;
+        margin: auto;
+      }
+  
+      /* Progress Bar */
+      .progress-container {
+        margin: 20px 0;
+        background: #e0e0e0;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 25px;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+      }
+  
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(to right, #26a69a, #00796b);
+        text-align: center;
+        color: white;
+        line-height: 25px;
+        font-weight: bold;
+        transition: width 0.4s ease;
+      }
+  
+      /* Weekly Section */
+      .weekly-section {
+        margin-top: 20px;
+      }
+  
+      details {
+        background: #ffffff;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+  
+      summary {
+        font-size: 18px;
+        font-weight: bold;
+        color: #00695c;
+        cursor: pointer;
+        outline: none;
+      }
+  
+      details[open] summary {
+        color: #004d40;
+      }
+  
+      .weekly-task {
+        margin: 10px 0;
+        padding-left: 20px;
+      }
+
+
+
+
+
+     
+
+    </style>
+  </head>
+  <body>
+  
+    <div class="container">
+      <h1>🏋️ Fitness To-Do List</h1>
+  
+      
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar">0%</div>
+      </div>
+  
+      <div class="weekly-section">
+        <h2>Weekly Fitness Plan</h2>
+  
+        <details>
+          <summary>Monday</summary>
+          <div class="weekly-task"><input type="checkbox"> Jogging - 20 min</div>
+          <div class="weekly-task"><input type="checkbox"> Push-ups - 3 sets</div>
+          <div class="weekly-task"><input type="checkbox"> Meditation - 10 min</div>
+        </details>
+  
+        <details>
+          <summary>Tuesday</summary>
+          <div class="weekly-task"><input type="checkbox"> Cycling - 30 min</div>
+          <div class="weekly-task"><input type="checkbox"> Squats - 3 sets</div>
+          <div class="weekly-task"><input type="checkbox"> Core workout</div>
+        </details>
+  
+        <details>
+          <summary>Wednesday</summary>
+          <div class="weekly-task"><input type="checkbox"> Swimming - 20 min</div>
+          <div class="weekly-task"><input type="checkbox"> Plank - 3 sets</div>
+          <div class="weekly-task"><input type="checkbox"> Breathing Exercises</div>
+        </details>
+  
+        <details>
+          <summary>Thursday</summary>
+          <div class="weekly-task"><input type="checkbox"> Brisk Walking - 25 min</div>
+          <div class="weekly-task"><input type="checkbox"> Dumbbell Training</div>
+          <div class="weekly-task"><input type="checkbox"> Yoga - 20 min</div>
+        </details>
+  
+        <details>
+          <summary>Friday</summary>
+          <div class="weekly-task"><input type="checkbox"> Cardio HIIT - 15 min</div>
+          <div class="weekly-task"><input type="checkbox"> Lunges - 3 sets</div>
+          <div class="weekly-task"><input type="checkbox"> Relaxation Stretching</div>
+        </details>
+  
+        <details>
+          <summary>Saturday</summary>
+          <div class="weekly-task"><input type="checkbox"> Outdoor Sports</div>
+          <div class="weekly-task"><input type="checkbox"> Strength Training</div>
+          <div class="weekly-task"><input type="checkbox"> Meditation</div>
+        </details>
+  
+        <details>
+          <summary>Sunday (Rest/Recovery)</summary>
+          <div class="weekly-task"><input type="checkbox"> Light Yoga</div>
+          <div class="weekly-task"><input type="checkbox"> Family Walk</div>
+          <div class="weekly-task"><input type="checkbox"> Journaling / Reflection</div>
+        </details>
+      </div>
+    </div>
+  
+    <script>
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      const progressBar = document.getElementById('progress-bar');
+  
+      function updateProgress() {
+        const total = checkboxes.length;
+        const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+        const percent = Math.round((checked / total) * 100);
+        progressBar.style.width = percent + '%';
+        progressBar.textContent = percent + '%';
+      }
+  
+      checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+
+
+       
+
+
+
+
+
+    </script>
+  
+  </body>
+  </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
